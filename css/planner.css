@@ -1,0 +1,757 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-primary: #0b0f19;
+    --bg-secondary: #131c2e;
+    --bg-card: rgba(30, 41, 59, 0.7);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --accent-primary: #8b5cf6; /* Violet */
+    --accent-secondary: #06b6d4; /* Cyan */
+    --accent-success: #10b981; /* Emerald */
+    --accent-warning: #f59e0b; /* Amber */
+    --accent-danger: #ef4444; /* Rose */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --border-radius-lg: 16px;
+    --border-radius-md: 12px;
+    --border-radius-sm: 8px;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Header Section */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-area h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, #fff 30%, var(--accent-primary) 70%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.logo-area p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+.dimensions-badge {
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--border-radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+}
+
+/* Main Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card Styling (Glassmorphism) */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    position: relative;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+.card-title {
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.75rem;
+}
+
+.card-title i {
+    color: var(--accent-primary);
+}
+
+/* 2D Floor Plan Styles */
+.floorplan-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: rgba(15, 23, 42, 0.5);
+    padding: 1rem;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.control-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.btn-toggle {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-secondary);
+}
+
+.btn-toggle.active {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+/* Floor Plan Container */
+.plan-container {
+    width: 100%;
+    background: #070a13;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius-md);
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    position: relative;
+}
+
+.plan-grid {
+    position: relative;
+    width: 100%;
+    max-width: 750px; /* 15m * 50px */
+    height: 300px;    /* 6m * 50px */
+    background-color: rgba(6, 182, 212, 0.02);
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 25px 25px; /* 0.5m grid */
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    display: flex;
+    transition: var(--transition-smooth);
+}
+
+/* Rooms inside floor plan */
+.room {
+    position: relative;
+    height: 100%;
+    border-right: 2px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+    transition: var(--transition-smooth);
+    background: rgba(30, 41, 59, 0.4);
+}
+
+.room:last-child {
+    border-right: none;
+}
+
+.room-barber {
+    width: 33.33%; /* 5m out of 15m */
+    background: rgba(139, 92, 246, 0.08);
+}
+
+.room-bath {
+    width: 33.33%; /* 5m out of 15m */
+    background: rgba(14, 116, 144, 0.08);
+}
+
+.room-bakery {
+    width: 33.33%; /* 5m or 4m depending on toggle */
+    background: rgba(245, 158, 11, 0.08);
+}
+
+/* Dynamic shower room */
+.room-shower-partition {
+    width: 0%;
+    height: 100%;
+    background: rgba(16, 185, 129, 0.12);
+    border-right: 2px dashed rgba(16, 185, 129, 0.5);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.plan-grid.has-shower .room-bakery {
+    width: 26.67%; /* 4m out of 15m */
+}
+
+.plan-grid.has-shower .room-shower-partition {
+    width: 6.66%; /* 1m out of 15m */
+    display: flex;
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.room-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.room-size {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+}
+
+.room-details {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.room-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.room-detail-item i {
+    font-size: 0.7rem;
+}
+
+/* Fireplace (Kamin) Element */
+.fireplace-element {
+    position: absolute;
+    width: 26px;
+    height: 40px;
+    background: linear-gradient(135deg, #ea580c, #dc2626);
+    border: 2px solid #fdba74;
+    border-radius: 4px;
+    box-shadow: 0 0 15px rgba(234, 88, 12, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    z-index: 10;
+}
+
+.fireplace-element::after {
+    content: '🔥';
+    font-size: 0.8rem;
+}
+
+.fireplace-pos-1 {
+    top: calc(50% - 20px);
+    left: calc(33.33% - 13px); /* Between Barber and Bath */
+}
+
+.fireplace-pos-2 {
+    top: calc(50% - 20px);
+    left: calc(66.66% - 13px); /* Between Bath and Bakery */
+}
+
+.fireplace-pos-3 {
+    top: 10px;
+    left: calc(33.33% - 13px);
+}
+
+.fireplace-element.hidden {
+    display: none;
+}
+
+/* Plan Legend & Compass */
+.plan-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 0.75rem;
+}
+
+.legend-items {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+/* Calculator & Smeta Styling */
+.calculator-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.select-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.custom-select {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 0.75rem 1rem;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.custom-select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+/* Smeta Display */
+.smeta-table-container {
+    width: 100%;
+    margin-top: 1rem;
+    background: rgba(15, 23, 42, 0.3);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.smeta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.smeta-table th, .smeta-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+}
+
+.smeta-table th {
+    background: rgba(15, 23, 42, 0.7);
+    font-family: var(--font-heading);
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.smeta-table td {
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.smeta-table tr:last-child td {
+    border-bottom: none;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.smeta-total-row {
+    background: rgba(139, 92, 246, 0.1);
+    font-weight: 700;
+    color: #fff;
+}
+
+.smeta-total-row td {
+    border-top: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+.total-badge-price {
+    font-size: 1.2rem;
+    color: var(--accent-success);
+    font-family: var(--font-heading);
+}
+
+/* Interactive Reference Images */
+.gallery-section {
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-primary);
+    box-shadow: var(--glass-shadow);
+}
+
+.gallery-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background: #0f172a;
+    overflow: hidden;
+}
+
+.gallery-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.gallery-info {
+    padding: 1rem;
+}
+
+.gallery-info h4 {
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+
+.gallery-info p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Alternatives and Fireplace Technical Card styling */
+.info-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+    .info-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.comparison-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.comparison-item {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.comparison-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.comp-premium {
+    color: var(--accent-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.comp-budget {
+    color: var(--accent-success);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.comp-arrow {
+    color: var(--text-muted);
+}
+
+.comp-saving {
+    font-size: 0.8rem;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--accent-success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+}
+
+.comparison-body {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Fireplace technical solutions styles */
+.tech-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.tech-step {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.step-num {
+    background: var(--accent-primary);
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* Modal for Image Preview */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 15, 25, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    transition: var(--transition-smooth);
+}
+
+.modal-content {
+    max-width: 900px;
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+}
+
+.modal-close:hover {
+    background: var(--accent-danger);
+    transform: rotate(90deg);
+}
+
+.modal-img {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    background: #000;
+}
+
+.modal-desc {
+    padding: 1.5rem;
+}
+
+.modal-desc h3 {
+    margin-bottom: 0.5rem;
+}
+
+.modal-desc p {
+    color: var(--text-secondary);
+}
+
+/* Icons styling using simple CSS elements (since no font-awesome) */
+.icon-bed::before { content: '🛏️'; }
+.icon-bath::before { content: '🛁'; }
+.icon-bread::before { content: '🍞'; }
+.icon-scissors::before { content: '💈'; }
+.icon-fire::before { content: '🔥'; }
+.icon-ruler::before { content: '📐'; }
+.icon-calc::before { content: '🧮'; }
+.icon-dollar::before { content: '💵'; }
+.icon-image::before { content: '🖼️'; }
+.icon-info::before { content: '💡'; }
+.icon-shield::before { content: '🛡️'; }

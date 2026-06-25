@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sartaroshxona va Novvoyxona Majmuasi - Loyiha Planneri</title>
+    <link rel="stylesheet" href="css/planner.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <h1>Sartaroshxona & Novvoyxona Majmuasi</h1>
+                <p>Premium ko'rinishga ega tejamkor loyiha rejalashtiruvchisi</p>
+            </div>
+            <div class="dimensions-badge">
+                <i class="icon-ruler"></i> O'lcham: 15m x 6m (90 m²)
+            </div>
+        </header>
+
+        <!-- Main Content Dashboard -->
+        <div class="dashboard-grid">
+            
+            <!-- Left Side: Interactive Layout Map -->
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="card-title">
+                    <i class="icon-ruler"></i>
+                    <h2>Interaktiv 2D Xona Rejasi (Floor Plan)</h2>
+                </div>
+                
+                <div class="floorplan-wrapper">
+                    <!-- Control parameters -->
+                    <div class="controls-row">
+                        <div class="control-group">
+                            <span class="control-label">Dush Xonasi (Novvoyxonadan 1m ajratish)</span>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                                <button id="btn-shower-yes" class="btn-toggle active">Ha (Tavsiya)</button>
+                                <button id="btn-shower-no" class="btn-toggle">Yo'q</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <span class="control-label">Kaminli Pechka Joylashuvi</span>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                                <button class="btn-toggle active" data-fireplace-pos="1">O'rtada (Sartarosh-Hammom)</button>
+                                <button class="btn-toggle" data-fireplace-pos="2">O'rtada (Hammom-Novvoy)</button>
+                                <button class="btn-toggle" data-fireplace-pos="3">Yuqorida (Burchakda)</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <span class="control-label">Sartaroshxona Sig'imi</span>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                                <button class="btn-toggle active" data-barber-cap="3">3 kishilik (Standart)</button>
+                                <button class="btn-toggle" data-barber-cap="1">1 kishilik VIP (Premium)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2D Render Area -->
+                    <div class="plan-container">
+                        <div id="plan-grid" class="plan-grid has-shower">
+                            
+                            <!-- Sartaroshxona (33.3% = 5m) -->
+                            <div class="room room-barber">
+                                <div class="room-header">
+                                    <span class="room-name">Sartaroshxona</span>
+                                    <span class="room-size">5.0m x 6.0m</span>
+                                </div>
+                                <div class="room-details" id="barber-details-list">
+                                    <div class="room-detail-item"><i class="icon-scissors"></i> 3 ta Ishchi joy</div>
+                                    <div class="room-detail-item"><i class="icon-bed"></i> Kutish zali (3-4 kishi)</div>
+                                    <div class="room-detail-item">🧼 Soch yuvish uchun maxsus rakovina</div>
+                                </div>
+                            </div>
+
+                            <!-- Fireplace Element (Dynamic Position) -->
+                            <div id="fireplace-marker" class="fireplace-element fireplace-pos-1" title="Kamin: Sartaroshxona va Hammom o'rtasida"></div>
+
+                            <!-- Hammom (33.3% = 5m) -->
+                            <div class="room room-bath">
+                                <div class="room-header">
+                                    <span class="room-name">Hammom / Dush</span>
+                                    <span id="label-bath-size" class="room-size">5.0m x 6.0m</span>
+                                </div>
+                                <div class="room-details">
+                                    <div class="room-detail-item"><i class="icon-bath"></i> Xammom va Yuvinish xonasi</div>
+                                    <div class="room-detail-item">🚽 Hojatxona va qo'lyuvgich</div>
+                                    <div class="room-detail-item">💧 Suv isitish qozoni (Kotyol)</div>
+                                </div>
+                            </div>
+
+                            <!-- Partition Shower Room (1.0m from Bakery) -->
+                            <div class="room-shower-partition" id="shower-partition">
+                                <div class="room-header">
+                                    <span class="room-name" style="font-size: 0.9rem; color: var(--accent-success)">Dush</span>
+                                    <span class="room-size" style="font-size: 0.7rem;">1.0m x 6.0m</span>
+                                </div>
+                                <div class="room-details" style="font-size: 0.7rem;">
+                                    <div class="room-detail-item">🚿 Dush kabinasi</div>
+                                    <div class="room-detail-item">🧼 Novvoylar uchun</div>
+                                </div>
+                            </div>
+
+                            <!-- Novvoyxona (Dynamic: 33.3% = 5m or 26.6% = 4m) -->
+                            <div class="room room-bakery">
+                                <div class="room-header">
+                                    <span class="room-name">Novvoyxona</span>
+                                    <span id="label-bakery-size" class="room-size">4.0m x 6.0m</span>
+                                </div>
+                                <div class="room-details">
+                                    <div class="room-detail-item"><i class="icon-bread"></i> Tandoor non pishirish maydoni</div>
+                                    <div class="room-detail-item">🌾 Xamir qorish va un stoli</div>
+                                    <div class="room-detail-item">🥖 Mahsulot sotish darchasi</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Legend & Info -->
+                    <div class="plan-legend">
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: rgba(139, 92, 246, 0.2); border: 1px solid var(--accent-primary)"></span> Sartaroshxona
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: rgba(14, 116, 144, 0.2); border: 1px solid var(--accent-secondary)"></span> Hammom / Dush
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: rgba(245, 158, 11, 0.2); border: 1px solid var(--accent-warning)"></span> Novvoyxona
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: linear-gradient(135deg, #ea580c, #dc2626);"></span> Kaminli Pechka
+                            </div>
+                        </div>
+                        <div>* Har bir katak 0.5m x 0.5m o'lchamga teng.</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Side: Cost Estimator -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <i class="icon-calc"></i>
+                    <h2>Qurilish Materiallari Smetasi</h2>
+                </div>
+                
+                <div class="calculator-section">
+                    <!-- Form Control Selectors -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="select-group">
+                            <label for="select-wall">Devor Materiali</label>
+                            <select id="select-wall" class="custom-select">
+                                <option value="gazoblok_d500">Gazoblok D500 (Hamyonbop/Tavsiya)</option>
+                                <option value="penoblok">Penoblok (Arzonroq)</option>
+                                <option value="pishgan_gisht">Pishgan G'isht (Qimmat/Og'ir)</option>
+                                <option value="shlakablok">Shlakablok (Oddiy/Tejamkor)</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <label for="select-ceiling">Shift Materiali</label>
+                            <select id="select-ceiling" class="custom-select">
+                                <option value="gipsokarton_knauf">Knauf Gipsokarton (Premium ko'rinish)</option>
+                                <option value="plastik_panellar">Plastik panellar (Byudjet)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="select-group">
+                        <label for="select-barber-floor">Sartaroshxona Pol Materiali</label>
+                        <select id="select-barber-floor" class="custom-select">
+                            <option value="laminat_12mm">Laminat 12mm (Premium dizayn/Tavsiya)</option>
+                            <option value="laminat_8mm">Laminat 8mm (Xitoy/Arzon)</option>
+                            <option value="keramogranit_ortacha">Keramogranit 60x60</option>
+                            <option value="parket">Tabiiy Parket (Eksklyuziv)</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="select-group">
+                            <label for="select-bath-floor">Hammom Pol Materiali</label>
+                            <select id="select-bath-floor" class="custom-select">
+                                <option value="keramogranit_premium">Keramogranit (Premium sifat)</option>
+                                <option value="keramogranit_azer">Keramogranit (Azerbayjon)</option>
+                                <option value="keramik_plitka">Keramik plitka (Oddiy)</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <label for="select-bakery-floor">Novvoyxona Pol Materiali</label>
+                            <select id="select-bakery-floor" class="custom-select">
+                                <option value="keramogranit_ortacha">Keramogranit (Gigienik/Tavsiya)</option>
+                                <option value="tijorat_linoleum">Tijorat linoleumi (Chidamli)</option>
+                                <option value="linoleum_yarim_tijorat">Yarim tijorat linoleumi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="select-group">
+                        <label for="select-fireplace">Kamin Turi va Isitish Tizimi</label>
+                        <select id="select-fireplace" class="custom-select">
+                            <option value="kamin_kotyol">Kaminli pechka + Issiq suv qozoni (Kotyol)</option>
+                            <option value="oddiy_kamin">Kamin (Faqat isitish uchun)</option>
+                            <option value="none">O'rnatilmasin</option>
+                        </select>
+                    </div>
+
+                    <!-- Smeta Table Render -->
+                    <div class="smeta-table-container">
+                        <table class="smeta-table">
+                            <thead>
+                                <tr>
+                                    <th>Material nomi</th>
+                                    <th>Hajmi</th>
+                                    <th class="text-right">Birlik narxi</th>
+                                    <th class="text-right">Jami</th>
+                                </tr>
+                            </thead>
+                            <tbody id="smeta-table-body">
+                                <!-- Loaded dynamically via JS -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="smeta-total-row">
+                                    <td colspan="3">Grand Jami (Materiallar + Ustalar 35%)</td>
+                                    <td class="text-right total-badge-price" id="total-budget-amount">0 UZS</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Width Info Column: Fireplace solution & Materials Matrix -->
+            <div class="info-columns">
+                
+                <!-- Fireplace Technical Solution -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <i class="icon-fire"></i>
+                        <h2>Kaminli Pechkani Xonalararo O'rnatish Yechimi</h2>
+                    </div>
+                    <div class="tech-guide">
+                        <p>Ikkita xona (Sartaroshxona va Hammom) o'rtasida bitta kaminli pechka o'rnatish orqali ham estetika, ham tejamkor isitish tizimiga erishish mumkin. Qurilishda quyidagi usullardan foydalaniladi:</p>
+                        
+                        <div class="tech-step">
+                            <span class="step-num">1</span>
+                            <div>
+                                <strong>Ikki tomonlama oyna (Tunnel kamin):</strong>
+                                <p>Kaminning old oynasi Sartaroshxona tomonda (mijozlar ko'rishi uchun premium estetika beradi), orqa tomoni esa Hammom devoriga to'g'ri keladi. Bu xammomga issiqlik o'tkazish imkonini beradi.</p>
+                            </div>
+                        </div>
+
+                        <div class="tech-step">
+                            <span class="step-num">2</span>
+                            <div>
+                                <strong>Kotyol / Suv yoqasi tizimi:</strong>
+                                <p>Kaminning ichki qismiga zanglamaydigan metalldan yasalgan suv isitish qozoni (kotyol) o'rnatiladi. Bu kamin yonishi natijasida suvni isitadi va uni hammomdagi dushga hamda issiq pol quvurlariga (pol osti isitish) yetkazib beradi.</p>
+                            </div>
+                        </div>
+
+                        <div class="tech-step">
+                            <span class="step-num">3</span>
+                            <div>
+                                <strong>Yong'in xavfsizligi va G'isht qatlami:</strong>
+                                <p>Devor gazoblok bo'lgani sababli, kamin o'rnatiladigan devor qismi yong'inga chidamli qizil pishgan g'ishtdan (chamot g'ishti) teriladi va kamin atrofidan bazalt yünü orqali termo-izolyatsiya qilinadi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium alternatives table -->
+                <div class="glass-card">
+                    <div class="card-title">
+                        <i class="icon-info"></i>
+                        <h2>Premium Ko'rinuvchi Hamyonbop Alternativalar</h2>
+                    </div>
+                    <div class="comparison-list">
+                        
+                        <div class="comparison-item">
+                            <div class="comparison-header">
+                                <span class="comp-premium">💎 Qimmat variant</span>
+                                <span class="comp-arrow">→</span>
+                                <span class="comp-budget">💰 Hamyonbop premium alternativa</span>
+                                <span class="comp-saving">Tejash: 40%</span>
+                            </div>
+                            <div class="comparison-body">
+                                <strong>Devor:</strong> Oblitsovochniy qimmat g'isht o'rniga — **Gazoblok (Arton) + tashqi fasadga travertin yoki zamonaviy dekorativ shlakablok**. Ko'rinishi o'ta hashamatli va qimmat ko'rinadi, lekin xarajat ikki baravar kamayadi.
+                            </div>
+                        </div>
+
+                        <div class="comparison-item">
+                            <div class="comparison-header">
+                                <span class="comp-premium">💎 Tabiiy parket</span>
+                                <span class="comp-arrow">→</span>
+                                <span class="comp-budget">💰 12mm Premium laminat (Archa)</span>
+                                <span class="comp-saving">Tejash: 60%</span>
+                            </div>
+                            <div class="comparison-body">
+                                <strong>Pol:</strong> Sartaroshxonaga qimmat tabiiy yog'och parket o'rniga — **12 mm olovbardosh, namlikka chidamli Archa laminat**. Ko'rinishi jihatdan umuman farq qilmaydi, uzoq muddat xizmat qiladi.
+                            </div>
+                        </div>
+
+                        <div class="comparison-item">
+                            <div class="comparison-header">
+                                <span class="comp-premium">💎 Qimmat shift panellari</span>
+                                <span class="comp-arrow">→</span>
+                                <span class="comp-budget">💰 KNAUF gipsokartondan LED yoritgichli osma shift</span>
+                                <span class="comp-saving">Tejash: 50%</span>
+                            </div>
+                            <div class="comparison-body">
+                                <strong>Shift:</strong> Qimmat yog'ochli yoki metall shiftlar o'rniga — **Knauf gipsokartondan yasalgan zamonaviy to'g'ri to'rtburchak chiziqli shift, yashirin LED (neon) lentalari bilan**. Premium dizayn beradi.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Gallery Section -->
+            <div class="glass-card gallery-section">
+                <div class="card-title">
+                    <i class="icon-image"></i>
+                    <h2>Loyihaga Olingan Dizayn Namunalar (Vizualizatsiya)</h2>
+                </div>
+                <div class="gallery-grid">
+                    
+                    <div class="gallery-card" data-img="images/exterior_concept.png">
+                        <div class="gallery-img-wrapper">
+                            <img src="images/exterior_concept.png" alt="Majmuaning tashqi ko'rinishi">
+                            <span class="gallery-badge">AI Kontsept Dizayn</span>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Majmuaning Premium Tashqi Fasad Dizayni</h4>
+                            <p>Sartaroshxona, Hammom va Novvoyxona umumiy blok ko'rinishida, zamonaviy shisha va yog'och fasad uyg'unligi.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-img="images/Bir xonalik preimium soch oladigan xona.jpg">
+                        <div class="gallery-img-wrapper">
+                            <img src="images/Bir xonalik preimium soch oladigan xona.jpg" alt="1 kishilik premium xona">
+                            <span class="gallery-badge">Sartaroshxona (VIP)</span>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>1 kishilik Premium Barber Xona</h4>
+                            <p>Mijozlar uchun yuqori darajadagi sharoit, qora va oltin ranglar uyg'unligi, zamonaviy ko'zgular.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-img="images/3 kishilik soch oladigan xona.jpg">
+                        <div class="gallery-img-wrapper">
+                            <img src="images/3 kishilik soch oladigan xona.jpg" alt="3 kishilik xona">
+                            <span class="gallery-badge">Sartaroshxona (Standart)</span>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>3 kishilik Universal Sartaroshxona</h4>
+                            <p>Keng maydon, parallel ishchi o'rinlar, zamonaviy ergonomik o'rindiqlar va qulay joylashuv.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-img="images/kutish zali.jpg">
+                        <div class="gallery-img-wrapper">
+                            <img src="images/kutish zali.jpg" alt="Kutish zali">
+                            <span class="gallery-badge">Kutish Zali</span>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Mijozlar uchun Kutish Zali</h4>
+                            <p>Qulay yumshoq mebellar, kamin qarshisida joylashgan yorug' va shinam kutish maydoni.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-img="images/Yer ning lokatsiyasi .png">
+                        <div class="gallery-img-wrapper">
+                            <img src="images/Yer ning lokatsiyasi .png" alt="Yer lokatsiyasi">
+                            <span class="gallery-badge">Chizma / Hujjat</span>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Er Maydoni va Bo'linishi Rejasi</h4>
+                            <p>15x6 metrli yerning lokatsiyasi va har bir bo'limning 0.3 sotixdan bo'linish rejasi.</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card" data-img="images/xomaki dizayn .jpg">
+                        <div class="gallery-img-wrapper">
+                            <img src="images/xomaki dizayn .jpg" alt="Xomaki dizayn">
+                            <span class="gallery-badge">Eskiz</span>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Loyiha Quruvchisiga Yoqqan Eskiz</h4>
+                            <p>Asosiy rejaviy g'oyani ko'rsatib beruvchi birinchi xomaki chizmalar.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="gallery-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="modal-img" class="modal-img" src="" alt="Dizayn rendering">
+            <div class="modal-desc">
+                <h3 id="modal-title" style="color: #fff;">Sarlavha</h3>
+                <p id="modal-text">Tavsif</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/planner.js"></script>
+</div>
+
+    <div id="price-modal" class="modal">
+        <div class="modal-content" style="max-width:800px;">
+            <span class="modal-close" id="price-modal-close">&times;</span>
+            <h2 style="color:#fff; margin-bottom:1rem;">Material Narxlarini Tahrirlash</h2>
+            <table class="smeta-table" style="background:var(--bg-card);">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Birlik</th>
+                        <th class="text-right">Narxi (UZS)</th>
+                    </tr>
+                </thead>
+                <tbody id="price-modal-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+            <div style="margin-top:1rem; text-align:right;">
+                <button id="price-save-btn" class="btn-toggle" style="background:var(--accent-success); color:#fff;">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Viewer Canvas (hidden) -->
+    <div id="three-viewer" class="modal" style="background:rgba(0,0,0,0.9);">
+        <div class="modal-content" style="background:none; border:none;">
+            <span class="modal-close" id="three-close" style="position:absolute; top:20px; right:20px; z-index:10; color:#fff; font-size:1.5rem;">&times;</span>
+            <canvas id="three-canvas" style="width:100%; height:80vh; display:block; margin:auto; background:#111;"></canvas>
+        </div>
+    </div>
+
+    <!-- Button to open 3D view -->
+    <div style="margin-top:0.5rem; text-align:center;">
+        <button id="btn-3d-view" class="btn-toggle" style="background:var(--accent-primary); color:#fff;">3D Ko'rinish</button>
+    </div>
+
+    <script src="js/priceEditor.js"></script>
+    <script src="js/waitingArea.js"></script>
+    <script src="js/materialCalc.js"></script>
+    <script src="js/threeDViewer.js"></script>
+</body>
+</html>
