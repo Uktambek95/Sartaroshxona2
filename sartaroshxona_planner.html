@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sartaroshxona va Novvoyxona Majmuasi - Loyiha Planneri</title>
     <link rel="stylesheet" href="css/planner.css">
+    <!-- Three.js and OrbitControls for 3D View -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -25,9 +28,12 @@
             
             <!-- Left Side: Interactive Layout Map -->
             <div class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
-                <div class="card-title">
-                    <i class="icon-ruler"></i>
-                    <h2>Interaktiv 2D Xona Rejasi (Floor Plan)</h2>
+                <div class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <i class="icon-ruler"></i>
+                        <h2>Interaktiv 2D Xona Rejasi (Floor Plan)</h2>
+                    </div>
+                    <button id="btn-3d-view" class="btn-toggle" style="font-size: 0.8rem; padding: 0.35rem 0.75rem; background: var(--accent-primary); color: #fff;">3D Ko'rinish</button>
                 </div>
                 
                 <div class="floorplan-wrapper">
@@ -55,6 +61,15 @@
                             <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
                                 <button class="btn-toggle active" data-barber-cap="3">3 kishilik (Standart)</button>
                                 <button class="btn-toggle" data-barber-cap="1">1 kishilik VIP (Premium)</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group" style="flex-basis: 100%; margin-top: 0.5rem;">
+                            <span class="control-label">Kutish Zali Jihozlari</span>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem; flex-wrap: wrap;">
+                                <button id="btn-wait-water" class="btn-toggle active" data-toggle="waitingWater">🥤 Suv dispenseri</button>
+                                <button id="btn-wait-clothes" class="btn-toggle active" data-toggle="waitingClothes">🧥 Kiyim ilgich</button>
+                                <button id="btn-wait-shelves" class="btn-toggle active" data-toggle="waitingShelves">🛒 Mahsulot tokchasi</button>
                             </div>
                         </div>
                     </div>
@@ -144,9 +159,12 @@
 
             <!-- Right Side: Cost Estimator -->
             <div class="glass-card">
-                <div class="card-title">
-                    <i class="icon-calc"></i>
-                    <h2>Qurilish Materiallari Smetasi</h2>
+                <div class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <i class="icon-calc"></i>
+                        <h2>Qurilish Materiallari Smetasi</h2>
+                    </div>
+                    <button id="btn-price-edit" class="btn-toggle" style="font-size: 0.8rem; padding: 0.35rem 0.75rem; background: var(--accent-primary); color: #fff;">Narxlarni o'zgartirish</button>
                 </div>
                 
                 <div class="calculator-section">
@@ -445,14 +463,7 @@
         </div>
     </div>
 
-    <!-- Button to open 3D view -->
-    <div style="margin-top:0.5rem; text-align:center;">
-        <button id="btn-3d-view" class="btn-toggle" style="background:var(--accent-primary); color:#fff;">3D Ko'rinish</button>
-    </div>
-
     <script src="js/priceEditor.js"></script>
-    <script src="js/waitingArea.js"></script>
-    <script src="js/materialCalc.js"></script>
     <script src="js/threeDViewer.js"></script>
 </body>
 </html>

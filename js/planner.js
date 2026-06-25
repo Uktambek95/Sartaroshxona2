@@ -43,7 +43,10 @@ const state = {
     bathFloor: 'keramogranit_premium',
     bakeryFloor: 'keramogranit_ortacha',
     ceilingMaterial: 'gipsokarton_knauf',
-    fireplaceType: 'kamin_kotyol'
+    fireplaceType: 'kamin_kotyol',
+    waitingWater: true,
+    waitingClothes: true,
+    waitingShelves: true
 };
 
 // Calculations Constants
@@ -168,6 +171,25 @@ function initUI() {
             modal.style.display = 'none';
         }
     });
+
+    // Waiting Area Item Toggles
+    const setupWaitingToggle = (btnId, stateProp) => {
+        const btn = document.getElementById(btnId);
+        if (btn) {
+            btn.addEventListener('click', () => {
+                state[stateProp] = !state[stateProp];
+                if (state[stateProp]) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+                calculateSmeta();
+            });
+        }
+    };
+    setupWaitingToggle('btn-wait-water', 'waitingWater');
+    setupWaitingToggle('btn-wait-clothes', 'waitingClothes');
+    setupWaitingToggle('btn-wait-shelves', 'waitingShelves');
 }
 
 function updateLayout() {
@@ -374,6 +396,38 @@ function calculateSmeta() {
         total: foundationCost
     });
     grandTotal += foundationCost;
+
+    // G2. Waiting Area Extras
+    if (state.waitingWater) {
+        smeta.push({
+            item: "Kutish zali: Suv dispenseri",
+            qty: 1,
+            unit: "dona",
+            price: 200000,
+            total: 200000
+        });
+        grandTotal += 200000;
+    }
+    if (state.waitingClothes) {
+        smeta.push({
+            item: "Kutish zali: Kiyim ilgich",
+            qty: 1,
+            unit: "dona",
+            price: 150000,
+            total: 150000
+        });
+        grandTotal += 150000;
+    }
+    if (state.waitingShelves) {
+        smeta.push({
+            item: "Kutish zali: Mahsulot va suv sotish tokchasi",
+            qty: 1,
+            unit: "to'plam",
+            price: 500000,
+            total: 500000
+        });
+        grandTotal += 500000;
+    }
 
     // H. Labor Cost Estimate (approx 35% of materials)
     const laborCost = Math.round(grandTotal * 0.35);
