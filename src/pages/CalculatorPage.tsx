@@ -38,12 +38,15 @@ export default function CalculatorPage() {
   }, []);
 
   const fetchMaterials = async () => {
+    setError('');
     try {
       const res = await fetch('/api/materials');
+      if (!res.ok) throw new Error('Ma\'lumot yuklanmadi');
       const data = await res.json();
+      if (!Array.isArray(data)) throw new Error('Server noto\'g\'ri javob qaytardi');
       setMaterials(data);
-    } catch (err: any) {
-      setError(err.message || 'Xatolik');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Xatolik yuz berdi');
     } finally {
       setLoading(false);
     }
