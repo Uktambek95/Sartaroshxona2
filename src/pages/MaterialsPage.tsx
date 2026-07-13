@@ -1,72 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Search, Info, Repeat, TrendingUp } from 'lucide-react';
+import { Search, Info, Repeat, TrendingUp } from 'lucide-react';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
-
-interface Material {
-  id: number;
-  category: string;
-  name: string;
-  unit: string;
-  min_price: number;
-  max_price: number;
-  avg_price: number;
-  recommendation: string;
-  alternative: string;
-  icon: string;
-}
-
-const categoryTitles: Record<string, { title: string; subtitle: string; gradient: string }> = {
-  brick: { title: 'G\'isht turlari', subtitle: 'Devor qurish uchun materiallar', gradient: 'from-amber-600 to-orange-700' },
-  floor: { title: 'Pol materiallari', subtitle: 'Pol qoplamalari va qoplama materiallari', gradient: 'from-emerald-600 to-teal-700' },
-  other: { title: 'Boshqa qurilish materiallari', subtitle: 'Tsement, qum, temir va profil', gradient: 'from-slate-600 to-slate-800' },
-};
-
-const formatPrice = (n: number) => new Intl.NumberFormat('uz-UZ').format(n);
+import BackLink from '../components/BackLink';
+import { useMaterials } from '../hooks/useMaterials';
+import { formatPrice } from '../lib/format';
+import { categories, categoryMap } from '../lib/categories';
 
 export default function MaterialsPage() {
   const { category } = useParams<{ category: string }>();
-  const [materials, setMaterials] = useState<Material[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const { materials, loading, error } = useMaterials(category);
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState<number | null>(null);
-
-  useEffect(() => {
-    fetchMaterials();
-  }, [category]);
-
-  const fetchMaterials = async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const res = await fetch(`/api/materials?category=${category}`);
-      if (!res.ok) throw new Error('Ma\'lumot yuklanmadi');
-      const data = await res.json();
-      setMaterials(data);
-    } catch (err: any) {
-      setError(err.message || 'Xatolik yuz berdi');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const filtered = materials.filter(m =>
     m.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  const info = categoryTitles[category || 'brick'] || categoryTitles.brick;
+  const info = categoryMap[category || 'brick'] || categoryMap.brick;
 
   return (
     <div>
       {/* Page header */}
-      <section className={`bg-gradient-to-r ${info.gradient} text-white py-12`}>
+      <section className={`bg-gradient-to-r ${info.headerGradient} text-white py-12`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="inline-flex items-center gap-1 text-white/80 hover:text-white text-sm mb-4 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Bosh sahifa
-          </Link>
+          <BackLink className="inline-flex items-center gap-1 text-white/80 hover:text-white text-sm mb-4 transition-colors" />
           <h1 className="text-3xl sm:text-4xl font-bold mb-2">{info.title}</h1>
           <p className="text-white/80">{info.subtitle}</p>
         </div>
@@ -87,7 +47,7 @@ export default function MaterialsPage() {
 
         {/* Category tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {Object.entries(categoryTitles).map(([key, val]) => (
+          {categories.map(({ key, title }) => (
             <Link
               key={key}
               to={`/materials/${key}`}
@@ -95,7 +55,7 @@ export default function MaterialsPage() {
                 category === key ? 'bg-stone-900 text-white' : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-100'
               }`}
             >
-              {val.title}
+              {title}
             </Link>
           ))}
         </div>

@@ -1,53 +1,18 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calculator as CalcIcon, ArrowLeft, Plus, Trash2, ShoppingCart } from 'lucide-react';
+import { Calculator as CalcIcon, Plus, Trash2, ShoppingCart } from 'lucide-react';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
-
-interface Material {
-  id: number;
-  category: string;
-  name: string;
-  unit: string;
-  min_price: number;
-  max_price: number;
-  avg_price: number;
-  recommendation: string;
-  alternative: string;
-  icon: string;
-}
-
-interface CartItem {
-  material: Material;
-  quantity: number;
-}
-
-const formatPrice = (n: number) => new Intl.NumberFormat('uz-UZ').format(n);
+import BackLink from '../components/BackLink';
+import { useMaterials } from '../hooks/useMaterials';
+import { formatPrice } from '../lib/format';
+import type { CartItem } from '../types';
 
 export default function CalculatorPage() {
-  const [materials, setMaterials] = useState<Material[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const { materials, loading, error } = useMaterials();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [selectedId, setSelectedId] = useState<number | ''>('');
   const [quantity, setQuantity] = useState<number>(1);
-
-  useEffect(() => {
-    fetchMaterials();
-  }, []);
-
-  const fetchMaterials = async () => {
-    try {
-      const res = await fetch('/api/materials');
-      const data = await res.json();
-      setMaterials(data);
-    } catch (err: any) {
-      setError(err.message || 'Xatolik');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const addToCart = () => {
     const material = materials.find(m => m.id === Number(selectedId));
@@ -79,9 +44,7 @@ export default function CalculatorPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Link to="/" className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-900 text-sm mb-4 transition-colors">
-        <ArrowLeft className="w-4 h-4" /> Bosh sahifa
-      </Link>
+      <BackLink />
 
       <div className="flex items-center gap-3 mb-8">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">

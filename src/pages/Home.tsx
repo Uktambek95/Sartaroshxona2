@@ -1,48 +1,14 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { HardHat, Layers, Package, ArrowRight, TrendingUp, Calculator, Lightbulb, ShieldCheck } from 'lucide-react';
-
-interface Material {
-  id: number;
-  category: string;
-  name: string;
-  unit: string;
-  min_price: number;
-  max_price: number;
-  avg_price: number;
-  recommendation: string;
-  alternative: string;
-  icon: string;
-}
-
-const categoryInfo: Record<string, { title: string; desc: string; icon: any; color: string; gradient: string }> = {
-  brick: { title: 'G\'isht turlari', desc: 'Pishgan, xom, gazablok, penablok, shlakablok', icon: HardHat, color: 'text-amber-700', gradient: 'from-amber-500 to-orange-600' },
-  floor: { title: 'Pol materiallari', desc: 'Plitka, laminat, parket, linoleum', icon: Layers, color: 'text-emerald-700', gradient: 'from-emerald-500 to-teal-600' },
-  other: { title: 'Boshqa materiallar', desc: 'Tsement, qum, temir, profil', icon: Package, color: 'text-slate-700', gradient: 'from-slate-500 to-slate-700' },
-};
+import { ArrowRight, TrendingUp, Calculator, Lightbulb, ShieldCheck } from 'lucide-react';
+import { useMaterials } from '../hooks/useMaterials';
+import { categories } from '../lib/categories';
 
 export default function Home() {
-  const [materials, setMaterials] = useState<Material[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [stats, setStats] = useState({ total: 0, categories: 0 });
-
-  useEffect(() => {
-    fetchMaterials();
-  }, []);
-
-  const fetchMaterials = async () => {
-    try {
-      const res = await fetch('/api/materials');
-      const data = await res.json();
-      setMaterials(data);
-      const cats = new Set(data.map((m: Material) => m.category));
-      setStats({ total: data.length, categories: cats.size });
-    } catch (err) {
-      console.error('Fetch error:', err);
-    } finally {
-      setLoading(false);
-    }
+  const { materials, loading } = useMaterials();
+  const stats = {
+    total: materials.length,
+    categories: new Set(materials.map(m => m.category)).size,
   };
 
   const getCount = (cat: string) => materials.filter(m => m.category === cat).length;
@@ -101,7 +67,8 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {Object.entries(categoryInfo).map(([key, info], idx) => {
+          {categories.map((info, idx) => {
+            const { key } = info;
             const Icon = info.icon;
             const count = getCount(key);
             return (
@@ -115,10 +82,10 @@ export default function Home() {
                   to={`/materials/${key}`}
                   className="block bg-white rounded-2xl border border-stone-200 p-6 hover:shadow-xl hover:border-amber-300 transition-all group"
                 >
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${info.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${info.cardGradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                     <Icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-1">{info.title}</h3>
+                  <h3 className="text-xl font-bold text-stone-900 mb-1">{info.cardTitle}</h3>
                   <p className="text-stone-500 text-sm mb-4">{info.desc}</p>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-stone-400">{count} ta material</span>

@@ -1,50 +1,16 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Lightbulb, Repeat, TrendingUp, ShieldCheck } from 'lucide-react';
+import { Lightbulb, Repeat, TrendingUp, ShieldCheck } from 'lucide-react';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
-
-interface Material {
-  id: number;
-  category: string;
-  name: string;
-  unit: string;
-  min_price: number;
-  max_price: number;
-  avg_price: number;
-  recommendation: string;
-  alternative: string;
-  icon: string;
-}
-
-const categoryLabels: Record<string, string> = {
-  brick: 'G\'isht',
-  floor: 'Pol',
-  other: 'Boshqa',
-};
+import BackLink from '../components/BackLink';
+import { useMaterials } from '../hooks/useMaterials';
+import { formatPrice } from '../lib/format';
+import { categories, categoryMap } from '../lib/categories';
 
 export default function RecommendationsPage() {
-  const [materials, setMaterials] = useState<Material[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const { materials, loading, error } = useMaterials();
   const [filter, setFilter] = useState<string>('all');
-
-  useEffect(() => {
-    fetchMaterials();
-  }, []);
-
-  const fetchMaterials = async () => {
-    try {
-      const res = await fetch('/api/materials');
-      const data = await res.json();
-      setMaterials(data);
-    } catch (err: any) {
-      setError(err.message || 'Xatolik');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const filtered = filter === 'all' ? materials : materials.filter(m => m.category === filter);
 
@@ -53,9 +19,7 @@ export default function RecommendationsPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Link to="/" className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-900 text-sm mb-4 transition-colors">
-        <ArrowLeft className="w-4 h-4" /> Bosh sahifa
-      </Link>
+      <BackLink />
 
       <div className="flex items-center gap-3 mb-8">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
@@ -77,7 +41,7 @@ export default function RecommendationsPage() {
         >
           Barchasi
         </button>
-        {Object.entries(categoryLabels).map(([key, label]) => (
+        {categories.map(({ key, label }) => (
           <button
             key={key}
             onClick={() => setFilter(key)}
@@ -107,9 +71,9 @@ export default function RecommendationsPage() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <h3 className="font-bold text-stone-900 text-lg">{m.name}</h3>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">{categoryLabels[m.category]}</span>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">{categoryMap[m.category]?.label}</span>
                   </div>
-                  <p className="text-xs text-stone-500">O\'rtacha narx: {new Intl.NumberFormat('uz-UZ').format(m.avg_price)} so\'m / {m.unit}</p>
+                  <p className="text-xs text-stone-500">O\'rtacha narx: {formatPrice(m.avg_price)} so\'m / {m.unit}</p>
                 </div>
               </div>
 
