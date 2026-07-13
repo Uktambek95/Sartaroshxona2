@@ -260,27 +260,11 @@ function calculateSmeta() {
     let bakeryArea = 5 * TOTAL_WIDTH; // 30 m2
 
     if (state.hasShower) {
-        // Small shower footprint (1m x 1.5m) ~1.5 m²
-        const showerWidth = 1; // meters
-        const showerDepth = 1.5; // meters
-        showerArea = showerWidth * showerDepth; // ~1.5 m²
-        // Bakery area stays the same (30 m2) when shower exists
-    }
-    // No else needed; showerArea remains 0 when no shower.
-
-    let showerArea = 0;
-    let bakeryArea = 5 * TOTAL_WIDTH; // 30 m2
-
-    if (state.hasShower) {
-        // Small shower footprint (1m x 1.5m) ~1.5 m²
-        const showerWidth = 1; // meters
-        const showerDepth = 1.5; // meters
-        showerArea = showerWidth * showerDepth; // ~1.5 m²
-    }
+        // Shower occupies a 1m strip taken from the bakery section.
         showerArea = 1 * TOTAL_WIDTH; // 6 m2
         bakeryArea = 4 * TOTAL_WIDTH; // 24 m2
-        // Shower is technically partitioned inside the bakery section, but belongs to bath zone visually
     }
+    // No else needed; showerArea remains 0 and bakeryArea stays 30 m2 when no shower.
 
     // 2. Outer Wall Calculations
     // Perimeter = (15 + 6) * 2 = 42 meters

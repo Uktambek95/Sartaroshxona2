@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { HardHat, Layers, Package, ArrowRight, TrendingUp, Calculator, Lightbulb, ShieldCheck } from 'lucide-react';
+import ErrorMessage from '../components/ErrorMessage';
 
 interface Material {
   id: number;
@@ -25,6 +26,7 @@ const categoryInfo: Record<string, { title: string; desc: string; icon: any; col
 export default function Home() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [stats, setStats] = useState({ total: 0, categories: 0 });
 
   useEffect(() => {
@@ -32,14 +34,17 @@ export default function Home() {
   }, []);
 
   const fetchMaterials = async () => {
+    setError('');
     try {
       const res = await fetch('/api/materials');
+      if (!res.ok) throw new Error('Ma\'lumot yuklanmadi');
       const data = await res.json();
+      if (!Array.isArray(data)) throw new Error('Server noto\'g\'ri javob qaytardi');
       setMaterials(data);
       const cats = new Set(data.map((m: Material) => m.category));
       setStats({ total: data.length, categories: cats.size });
     } catch (err) {
-      console.error('Fetch error:', err);
+      setError(err instanceof Error ? err.message : 'Xatolik yuz berdi');
     } finally {
       setLoading(false);
     }
@@ -95,6 +100,11 @@ export default function Home() {
 
       {/* Categories */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        {error && (
+          <div className="mb-10 max-w-md mx-auto">
+            <ErrorMessage message={error} />
+          </div>
+        )}
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-stone-900 mb-3">Kategoriyalar</h2>
           <p className="text-stone-500">Kerakli material turini tanlang</p>
